@@ -7,11 +7,16 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { createAPI } from "../../../Services/APIs";
 import { motion } from "framer-motion";
-import MapComponent from "../../../components/MapComponent";
+import dynamic from "next/dynamic";
 export default function ContactClient({ setting, locale }) {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language === "ar";
-
+  const MapComponent = dynamic(
+    () => import("../../../components/MapComponent"),
+    {
+      ssr: false,
+    }
+  );
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -135,7 +140,7 @@ export default function ContactClient({ setting, locale }) {
                 style={{
                   backgroundColor: "rgb(200, 35, 56)",
                   border: "none",
-                  textAlign:"center"
+                  textAlign: "center",
                 }}
                 type="submit"
               >

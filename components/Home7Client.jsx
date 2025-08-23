@@ -1,15 +1,20 @@
-'use client';
+"use client";
 
 import { useTranslation } from "react-i18next";
 import "./Home7.css";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { motion } from "framer-motion";
-import MapComponent from "./MapComponent";
+import dynamic from "next/dynamic";
 
 export default function Home7Client({ isArabic }) {
   const { t, i18n } = useTranslation();
-
+  const MapComponent = dynamic(
+    () => import("../components/MapComponent"),
+    {
+      ssr: false,
+    }
+  );
   return (
     <div className="contact">
       <motion.div

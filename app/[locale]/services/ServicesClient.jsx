@@ -1,6 +1,6 @@
 "use client";
 import { useTranslation } from "react-i18next";
-import "./Services.css";
+import "./services.css";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import PageHeader from "@/components/PageHeader";

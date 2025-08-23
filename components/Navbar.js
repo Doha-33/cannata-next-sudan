@@ -28,6 +28,7 @@ const Navbar = () => {
   }, []);
 
   const handleNavItemClick = () => {
+  if (typeof window !== "undefined" && window.bootstrap) {
     const navbarCollapse = document.getElementById("navbarNav");
     if (navbarCollapse && navbarCollapse.classList.contains("show")) {
       const bsCollapse =
@@ -35,7 +36,9 @@ const Navbar = () => {
         new window.bootstrap.Collapse(navbarCollapse, { toggle: false });
       bsCollapse.hide();
     }
-  };
+  }
+};
+
   const removeToken = () => {
     localStorage.removeItem("Auth_Token");
   };
@@ -48,8 +51,10 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    import("bootstrap/dist/js/bootstrap.bundle.min.js");
-  }, []);
+  import("bootstrap/dist/js/bootstrap.bundle.min.js").then(() => {
+  });
+}, []);
+
   return (
     <>
       <div
