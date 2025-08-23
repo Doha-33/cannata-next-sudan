@@ -1,0 +1,64 @@
+
+import React, { useEffect, useState } from "react";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import ApiClient from "@/Services/APIs";
+
+delete L.Icon.Default.prototype._getIconUrl;
+
+const customIcon = new L.Icon({
+  iconUrl: "/leaflet/marker-icon.png",
+  iconRetinaUrl: "/leaflet/marker-icon-2x.png",
+  shadowUrl: "/leaflet/marker-shadow.png",
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+const MapComponent = () => {
+  const [locations, setLocations] = useState([]);
+
+  useEffect(() => {
+    const fetchLocations = async () => {
+      const res = await ApiClient.get("setting");      
+      if (res?.data?.locations) {
+        const locs = res.data.locations.map((loc) => ({
+          position: [parseFloat(loc.latitude), parseFloat(loc.longitude)],
+          name: loc.name,
+        }));
+        setLocations(locs);
+      }
+    };
+    fetchLocations();
+  }, []);
+
+  return (
+    <div style={{ width: "100%" }}>
+      <MapContainer
+        center={[25.24, 55.36]}
+        zoom={13}
+        scrollWheelZoom={false}
+        style={{
+          height: "500px",
+          width: "100%",
+          borderRadius: "10px",
+        }}
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+
+        {locations.map((loc, idx) => (
+          <Marker key={idx} position={loc.position} icon={customIcon}>
+            <Popup>{loc.name}</Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </div>
+  );
+};
+
+export default MapComponent;
