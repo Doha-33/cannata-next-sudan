@@ -39,9 +39,9 @@ export default function Page({ params }) {
       <Home1 locale={params.locale} />
       <Home2 locale={params.locale} />
       <Home8 locale={params.locale} />
-      <Home9 locale={params.locale} />
+      {/* <Home9 locale={params.locale} /> */}
       <Home3 locale={params.locale} />
-      <Home6 locale={params.locale} />
+      {/* <Home6 locale={params.locale} /> */}
       <Home10 locale={params.locale} />
       <Home7 locale={params.locale} />
     </div>

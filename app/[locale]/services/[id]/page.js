@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { getServiceById, getAPI } from "../../../../Services/APIs";
@@ -17,7 +18,7 @@ const ServiceDetails = ({ params }) => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [faqs, setFaqs] = useState([]);
   const router = useRouter();
-  const { id, locale } = params;
+  const { id, locale } = React.use(params);
 
   useEffect(() => {
     getAPI("faqs")
@@ -34,13 +35,13 @@ const ServiceDetails = ({ params }) => {
   };
 
   useEffect(() => {
-    console.log("Current service ID:", id);
+    // console.log("Current service ID:", id);
   }, [id]);
   useEffect(() => {
     if (id) {
       getServiceById(id)
         .then((res) => {
-          console.log("SERVICE DATA ===>", res.data.data);
+          // console.log("SERVICE DATA ===>", res.data.data);
 
           setService(res.data.data);
           setLoading(false);

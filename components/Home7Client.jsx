@@ -6,23 +6,33 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
+
+// حمل الماب ديناميك لكن من غير مشاكل SSR
+const MapComponent = dynamic(() => import("../components/MapComponent"), {
+  ssr: false,
+});
 
 export default function Home7Client({ isArabic }) {
   const { t, i18n } = useTranslation();
-  const MapComponent = dynamic(
-    () => import("../components/MapComponent"),
-    {
-      ssr: false,
-    }
-  );
+
+  // force render بعد mount (عشان الماب تضمن تترندر)
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null; // أو loader بسيط
+  }
+
   return (
     <div className="contact">
       <motion.div
         className="div22"
         initial={{ opacity: 0, x: -150 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.5 }}
-        viewport={{ once: true, amount: 0.3 }}
       >
         <h1 style={{ textAlign: "center", padding: "2%", color: "white" }}>
           {t("Request A Quote")}
@@ -78,6 +88,7 @@ export default function Home7Client({ isArabic }) {
 
       <motion.div
         className="map"
+        style={{ minHeight: "400px" }}
         initial={{ opacity: 0, x: 150 }}
         whileInView={{ opacity: 1, x: 0 }}
         transition={{ duration: 1.5 }}

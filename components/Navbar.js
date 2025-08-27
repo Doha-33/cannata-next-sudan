@@ -28,16 +28,16 @@ const Navbar = () => {
   }, []);
 
   const handleNavItemClick = () => {
-  if (typeof window !== "undefined" && window.bootstrap) {
-    const navbarCollapse = document.getElementById("navbarNav");
-    if (navbarCollapse && navbarCollapse.classList.contains("show")) {
-      const bsCollapse =
-        window.bootstrap.Collapse.getInstance(navbarCollapse) ||
-        new window.bootstrap.Collapse(navbarCollapse, { toggle: false });
-      bsCollapse.hide();
+    if (typeof window !== "undefined" && window.bootstrap) {
+      const navbarCollapse = document.getElementById("navbarNav");
+      if (navbarCollapse && navbarCollapse.classList.contains("show")) {
+        const bsCollapse =
+          window.bootstrap.Collapse.getInstance(navbarCollapse) ||
+          new window.bootstrap.Collapse(navbarCollapse, { toggle: false });
+        bsCollapse.hide();
+      }
     }
-  }
-};
+  };
 
   const removeToken = () => {
     localStorage.removeItem("Auth_Token");
@@ -51,9 +51,8 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-  import("bootstrap/dist/js/bootstrap.bundle.min.js").then(() => {
-  });
-}, []);
+    import("bootstrap/dist/js/bootstrap.bundle.min.js").then(() => {});
+  }, []);
 
   return (
     <>
@@ -81,8 +80,17 @@ const Navbar = () => {
             )}
           </span>
         </div>
-
-        <LanguageToggle />
+        <div className="d-flex justify-content-between align-items-center">
+          <Link
+            className="btn btn-sm d-none d-lg-block my-0 mx-5"
+            href="http://sodan.corebrackets.com/"
+            style={{ backgroundColor: "#C82338", color: "white" }}
+            type="button"
+          >
+            {t("Sudan Web Site")}
+          </Link>
+          <LanguageToggle />
+        </div>
       </div>
 
       <nav
@@ -109,8 +117,12 @@ const Navbar = () => {
           </button>
 
           <div className="collapse navbar-collapse mt-3 mt-lg-0" id="navbarNav">
-            <div className="d-lg-none mb-2">
+            <div
+              className="d-flex align-items-center justify-content-center"
+              style={{ position: "relative", width: "400px" }}
+            >
               <button
+                className={`py-2 ${isArabic ? "ps-5" : "pe-5"}`}
                 onClick={() => {
                   router.push(`/${locale}/shipping`);
                   handleNavItemClick();
@@ -121,41 +133,43 @@ const Navbar = () => {
                   clipPath: isArabic
                     ? "polygon(0 0, 100% 0, 100% 100%, 30% 100%)"
                     : "polygon(0 0, 100% 0, 70% 100%, 0% 100%)",
-                  padding: "0.5rem 1.5rem",
                   direction: isArabic ? "rtl" : "ltr",
-                  textAlign: isArabic ? "right" : "left",
+                  textAlign: "center",
                   fontSize: "1rem",
                   whiteSpace: "nowrap",
                   cursor: "pointer",
                   border: "none",
+                  width: "180px",
+                  position: "absolute",
+                  right: isArabic ? "-5%" : "60%",
                 }}
               >
                 {t("shipping")}
               </button>
+              <button
+                className={`py-2 ${isArabic ? "pe-5" : "ps-5"}`}
+                onClick={() => {
+                  router.push(`/${locale}/tracking`);
+                  handleNavItemClick();
+                }}
+                style={{
+                  backgroundColor: "#C82338",
+                  color: "white",
+                  clipPath: isArabic
+                    ? "polygon(0% 0%, 70% 0%, 100% 100%, 0% 100%)"
+                    : "polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%)",
+                  direction: isArabic ? "rtl" : "ltr",
+                  textAlign: "center",
+                  fontSize: "1rem",
+                  whiteSpace: "nowrap",
+                  cursor: "pointer",
+                  border: "none",
+                  width: "180px",
+                }}
+              >
+                {t("Tracking")}
+              </button>
             </div>
-
-            <button
-              onClick={() => {
-                router.push(`/${locale}/shipping`);
-                handleNavItemClick();
-              }}
-              style={{
-                backgroundColor: "rgb(45, 44, 111)",
-                color: "white",
-                clipPath: isArabic
-                  ? "polygon(0 0, 100% 0, 100% 100%, 30% 100%)"
-                  : "polygon(0 0, 100% 0, 70% 100%, 0% 100%)",
-                padding: "0.5rem 1.5rem",
-                direction: isArabic ? "rtl" : "ltr",
-                textAlign: isArabic ? "right" : "left",
-                fontSize: "1rem",
-                whiteSpace: "nowrap",
-                cursor: "pointer",
-                border: "none",
-              }}
-            >
-              {t("shipping")}
-            </button>
 
             <ul
               className={`navbar-nav mb-2 mb-lg-0 ${
@@ -208,7 +222,7 @@ const Navbar = () => {
                   {t("gallery")}
                 </Link>
               </li>
-              <li className="nav-item">
+              {/* <li className="nav-item">
                 <Link
                   className="nav-link"
                   href={`/${locale}/tracking`}
@@ -216,7 +230,7 @@ const Navbar = () => {
                 >
                   {t("Tracking")}
                 </Link>
-              </li>
+              </li> */}
               <li className="nav-item">
                 <Link
                   className="nav-link"
@@ -229,15 +243,6 @@ const Navbar = () => {
             </ul>
           </div>
           <div className="d-flex align-items-center justify-content-center">
-            <Link
-              className="btn btn-sm d-none d-lg-block my-0 mx-5"
-              href="http://sodan.corebrackets.com/"
-              style={{ backgroundColor: "rgb(45, 44, 111)", color: "white" }}
-              type="button"
-            >
-              {t("Sudan Web Site")}
-            </Link>
-
             <Link href={`/${locale}/`}>
               <img
                 src={setting?.logo || "/cannata21.png"}

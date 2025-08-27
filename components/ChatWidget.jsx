@@ -26,7 +26,7 @@ export default function ChatWidget() {
     async function fetchMessages() {
       try {
         const res = await fetch(
-          "https://cannata.ae/api/merchant/conversation?other_id=1",
+          "https://admin.cannata.ae/api/merchant/conversation?other_id=1",
           {
             headers: token ? { Authorization: `Bearer ${token}` } : {},
           }
@@ -75,7 +75,7 @@ export default function ChatWidget() {
       }
       formData.append("receiver_id", 1);
 
-      await fetch("https://cannata.ae/api/merchant/send-message", {
+      await fetch("https://admin.cannata.ae/api/merchant/send-message", {
         method: "POST",
         headers: { Authorization: `Bearer ${authToken}` },
         body: formData,

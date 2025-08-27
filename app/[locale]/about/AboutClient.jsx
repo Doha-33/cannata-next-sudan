@@ -13,7 +13,7 @@ export default function AboutClient({ about, locale }) {
       <Home8 locale={locale} />
       <AboutClient2 about={about} locale={locale} />
       <Home10 locale={locale} />
-      <Home6 locale={locale} />
+      {/* <Home6 locale={locale} /> */}
       <Home7 locale={locale} />
     </div>
   );

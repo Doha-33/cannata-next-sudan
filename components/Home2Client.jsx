@@ -2,7 +2,7 @@
 import { useTranslation } from "react-i18next";
 import motion from "./motionClient";
 import { useRouter } from "next/navigation";
-
+import './Home2.css'
 const Home2 = ({ about }) => {
   const { t, i18n } = useTranslation();
   const isArabic = i18n.language === "ar";
@@ -93,11 +93,11 @@ const Home2 = ({ about }) => {
           ></div>
 
             <img
-              src="/images/ChatGPTImageJun 16,2025,01_20_54PM(1)1.png"
+              className="Jun-img"
+              src="/images/ChatGPTImageJun.png"
               alt=""
               style={{
                 position: "absolute",
-                width:  "60%",
                 [isArabic ? "right" : "left"]: "25%",
                 transform: "translateY(-100%)",
               }}

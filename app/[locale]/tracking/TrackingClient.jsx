@@ -26,18 +26,21 @@ const TrackingClient = ({ locale }) => {
 
     try {
       const res = await ApiClient.get(`orders/by-serial/${trackingId}`);
-      const foundOrder = res;
+      const foundOrder = res.data;
+      console.log("API Response:", foundOrder);
 
-      console.log("order", foundOrder);
-
-      if (!foundOrder || !foundOrder.status) {
+      if (!foundOrder) {
         setError(t("tracking.notFound"));
         setOrderLocation(null);
         setShowModal(false);
         return;
       }
 
-      setOrderLocation(foundOrder);
+      setOrderLocation({
+        ...foundOrder,
+        status: foundOrder.status.toLowerCase(),
+      });
+
       setError("");
       setShowModal(true);
     } catch (err) {
@@ -108,7 +111,6 @@ const TrackingClient = ({ locale }) => {
           {error && <p className="text-light text-center my-3">{error}</p>}
         </div>
       </div>
-
       <Modal show={showModal} onHide={() => setShowModal(false)} centered>
         <Modal.Header>
           <Modal.Title>{t("tracking.orderStatusTitle")}</Modal.Title>
@@ -117,36 +119,39 @@ const TrackingClient = ({ locale }) => {
           {orderLocation && (
             <div className="order-status-timeline">
               {(() => {
+                const finalStatuses = ["delivered", "failed", "returned"];
+
+                if (finalStatuses.includes(orderLocation.status)) {
+                  return (
+                    <div className="status-step" key={orderLocation.status}>
+                      <div
+                        className="circle active"
+                        style={{
+                          backgroundColor:
+                            orderLocation.status === "delivered"
+                              ? "#28a745"
+                              : orderLocation.status === "failed"
+                              ? "#dc3545"
+                              : "#ffc107",
+                        }}
+                      >
+                      </div>
+                      <span className="status-label">
+                        {statusMap[orderLocation.status]}
+                      </span>
+                    </div>
+                  );
+                }
                 const allStatuses = [
                   "pending",
                   "processing",
                   "ready_for_pickup",
                   "out_for_delivery",
-                  "delivered",
-                  "failed",
-                  "returned",
                 ];
 
-                let statusesToShow = allStatuses;
-                if (
-                  ["delivered", "failed", "returned"].includes(
-                    orderLocation.status
-                  )
-                ) {
-                  const endIndex = allStatuses.indexOf(orderLocation.status);
-                  statusesToShow = allStatuses.slice(0, endIndex + 1);
-                }
-
-                return statusesToShow.map((status, index, arr) => {
+                return allStatuses.map((status, index, arr) => {
                   const isActive = status === orderLocation.status;
                   const isCompleted = arr.indexOf(orderLocation.status) > index;
-
-                  const finalColors = {
-                    delivered: "#28a745", // أخضر
-                    failed: "#dc3545", // أحمر
-                    returned: "#ffc107", // أصفر
-                  };
-
                   return (
                     <div className="status-step" key={status}>
                       <div
@@ -154,14 +159,11 @@ const TrackingClient = ({ locale }) => {
                           isActive ? "active" : isCompleted ? "completed" : ""
                         }`}
                         style={{
-                          backgroundColor:
-                            isActive && finalColors[status]
-                              ? finalColors[status]
-                              : isActive
-                              ? "#e02d25"
-                              : isCompleted
-                              ? "#28a745"
-                              : "#ccc",
+                          backgroundColor: isActive
+                            ? "#e02d25"
+                            : isCompleted
+                            ? "#28a745"
+                            : "#ccc",
                         }}
                       >
                         {index + 1}
@@ -175,6 +177,7 @@ const TrackingClient = ({ locale }) => {
             </div>
           )}
         </Modal.Body>
+
         <Modal.Footer>
           <Button variant="secondary" onClick={() => setShowModal(false)}>
             {t("tracking.closeBtn")}

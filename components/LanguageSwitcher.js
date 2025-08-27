@@ -20,15 +20,15 @@ export default function LanguageToggle() {
     <button
       onClick={toggleLanguage}
       style={{
+        color:"white",
         padding: '4px 8px',
         cursor: 'pointer',
         borderRadius: '4px',
-        border: '1px solid #ccc',
-        backgroundColor: '#f0f0f0',
+        backgroundColor: '#C82338',
       }}
       aria-label="Toggle Language"
     >
-      {currentLocale === 'en' ? 'العربية' : 'English'}
+      {currentLocale === 'en' ? 'AR' : 'EN'}
     </button>
   );
 }

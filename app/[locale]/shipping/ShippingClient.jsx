@@ -59,7 +59,7 @@ const ShippingClient = ({ trackOptions, prams }) => {
     const token = localStorage.getItem("Auth_Token");
     if (!token) {
       router.push(`/${i18n.language}/login`); 
-      console.log("bnm,",i18n.language);
+      // console.log("bnm,",i18n.language);
       
     }
   }, []);
@@ -121,7 +121,7 @@ const ShippingClient = ({ trackOptions, prams }) => {
       })),
     };
 
-    console.log("📦 Final Payload:", JSON.stringify(payload, null, 2));
+    // console.log("📦 Final Payload:", JSON.stringify(payload, null, 2));
 
     try {
       const res = await ApiClient.post("merchant/orders", payload, {

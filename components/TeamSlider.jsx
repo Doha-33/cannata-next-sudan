@@ -63,7 +63,7 @@ export default function TeamSlider({ team, locale }) {
           400: { slidesPerView: 1.5, spaceBetween: 20 },
           640: { slidesPerView: 2, spaceBetween: 40 },
           840: { slidesPerView: 3, spaceBetween: 40 },
-          1150: { slidesPerView: 4, spaceBetween: 40 },
+          1150: { slidesPerView: 5, spaceBetween: 40 },
         }}
         className="team-swiper"
       >

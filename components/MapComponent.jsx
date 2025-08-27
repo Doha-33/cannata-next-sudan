@@ -1,9 +1,9 @@
-
 import React, { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import ApiClient from "@/Services/APIs";
+import { useTranslation } from "react-i18next";
 
 delete L.Icon.Default.prototype._getIconUrl;
 
@@ -17,17 +17,22 @@ const customIcon = new L.Icon({
   shadowSize: [41, 41],
 });
 
-const MapComponent = () => {
+const  MapComponent = () => {
+  const { i18n } = useTranslation();
+  const isArabic = i18n.language === "ar";
+
   const [locations, setLocations] = useState([]);
 
   useEffect(() => {
     const fetchLocations = async () => {
-      const res = await ApiClient.get("setting");      
+      const res = await ApiClient.get("setting");
       if (res?.data?.locations) {
         const locs = res.data.locations.map((loc) => ({
           position: [parseFloat(loc.latitude), parseFloat(loc.longitude)],
           name: loc.name,
         }));
+        console.log("maping");
+        
         setLocations(locs);
       }
     };
@@ -53,7 +58,7 @@ const MapComponent = () => {
 
         {locations.map((loc, idx) => (
           <Marker key={idx} position={loc.position} icon={customIcon}>
-            <Popup>{loc.name}</Popup>
+            <Popup>{isArabic ? loc.name.ar : loc.name.en}</Popup>
           </Marker>
         ))}
       </MapContainer>
